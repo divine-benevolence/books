@@ -1,4 +1,4 @@
-# Books — the reading room
+# Library — the reading room
 
 A library of the books I have read, and what each one holds.
 

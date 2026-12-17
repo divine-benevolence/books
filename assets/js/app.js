@@ -135,7 +135,7 @@ async function openBook(id, { from = prefs.view, tab = 'index', anchor = null, i
   const content = await contentP;
   const hash = `#/b/${id}${tab !== 'index' ? '/' + tab : ''}${anchor ? '/' + anchor : ''}`;
   if (location.hash !== hash) history.pushState({ book: id }, '', hash);
-  document.title = `${b.title} — Books`;
+  document.title = `${b.title} — Library`;
   html.classList.add('book-open');
   await reader.open(b, content, rect, { tab, anchor, instant: instant || !rect });
   busy = false;
@@ -149,7 +149,7 @@ async function closeBook(fromHistory = false) {
   html.classList.remove('book-open');
   try { if (from === 'room' && views.room) await views.room.close(id); else await views[from]?.close?.(id); } catch (e) { console.error(e); }
   current = null; busy = false;
-  document.title = 'Books — The Reading Room';
+  document.title = 'Library — The Reading Room';
   if (!fromHistory && location.hash.startsWith('#/b/')) history.pushState({}, '', location.pathname + location.search);
 }
 

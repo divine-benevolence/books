@@ -370,7 +370,7 @@ export function createReader({ onClose, prefs, onPrefs }) {
       <header class="a4-h"><p class="a4-k">The reading room · No. ${String(b.no).padStart(2, '0')} · Index</p><h1>${esc(b.title)}</h1><p class="a4-a">${esc(b.author)}${b.year ? ` · ${b.year}` : ''} · ${pct(b)}% read${c.index.stopped ? ` (to p. ${c.index.stopped.page})` : ''}</p></header>
       <div class="a4-cols"><section class="a4-toc"><h2>Contents</h2>${toc}<p class="a4-key">${dot('read')} read closely · ${dot('skimmed')} skimmed · ${dot('unread')} not read${c.extras?.length ? ` · at the back: ${c.extras.map(x => `${esc(x.title)} ${x.page}`).join(' · ')}` : ''}</p></section>
       <section class="a4-az"><h2>Ideas, A–Z</h2>${az}${c.take ? `<div class="a4-take"><h2>My take, in a line</h2><p>${esc(strip(c.take.oneLine || c.take.headline))}</p></div>` : ''}</section></div>
-      <footer class="a4-f"><span>Books — the reading room</span><span>divine-benevolence.github.io/books</span><span>${new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })}</span></footer>
+      <footer class="a4-f"><span>Library — the reading room</span><span>divine-benevolence.github.io/books</span><span>${new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })}</span></footer>
     </article>`;
   }
   function sheetItems(items, title) {
@@ -378,7 +378,7 @@ export function createReader({ onClose, prefs, onPrefs }) {
     return `<article class="a4 a4-hl">
       <header class="a4-h"><p class="a4-k">The reading room · No. ${String(b.no).padStart(2, '0')} · ${esc(title)}</p><h1>${esc(b.title)}</h1><p class="a4-a">${esc(b.author)} · ${items.length} passage${items.length === 1 ? '' : 's'}</p></header>
       <div class="a4-items">${items.map(x => `<figure class="a4-q k-${x.kind.replace(/\s/g, '').toLowerCase()}"><blockquote>${esc(x.text)}</blockquote><figcaption><b>${esc(x.kind)}</b> · ${esc(x.src)}${x.page ? ` · p. ${x.page}` : ''}</figcaption></figure>`).join('') || '<p class="a4-none">Nothing pinned yet. Use the pin beside any passage in “From the Author” or “My Take”.</p>'}</div>
-      <footer class="a4-f"><span>Books — the reading room</span><span>divine-benevolence.github.io/books</span><span>${new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })}</span></footer>
+      <footer class="a4-f"><span>Library — the reading room</span><span>divine-benevolence.github.io/books</span><span>${new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })}</span></footer>
     </article>`;
   }
   function sheet(kind) {
