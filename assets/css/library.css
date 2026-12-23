@@ -117,8 +117,12 @@ html.book-open .bar > * { pointer-events: none; }
 .foot { position: fixed; z-index: 15; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; padding: 0 1.2rem 1rem; pointer-events: none; transition: opacity .4s; }
 .foot p { margin: 0; font-size: .74rem; color: var(--cream-2); text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
 .foot b { font-family: var(--f-disp); font-weight: 500; color: var(--cream); font-size: .9rem; }
+.foot-fb { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .45rem 0; flex: 0 1 auto; }
 .foot-fb a { pointer-events: auto; color: var(--cream); border: 1px solid currentColor; border-radius: 99px; padding: .3rem .8rem; text-decoration: none; }
 .foot-fb a:hover { text-decoration: underline; }
+.foot-hint, .foot p:first-child { flex: none; }
+@media (max-width: 1360px) { .foot-hint { display: none; } }
+@media (max-width: 760px) { .foot { flex-direction: column; align-items: flex-start; gap: .6rem; } .foot-fb { justify-content: flex-start; } }
 .foot-hint { font-family: var(--f-page); font-style: italic; font-size: .92rem !important; letter-spacing: .01em; }
 :root[data-view="catalogue"] .foot { display: none; }
 html.book-open .foot { opacity: 0; }

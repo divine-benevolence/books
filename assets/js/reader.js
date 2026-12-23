@@ -69,7 +69,7 @@ export function createReader({ onClose, prefs, onPrefs }) {
   api.open = async (b, c, r, { tab: t = 'index', anchor = null, instant = false } = {}) => {
     book = b; content = c; rect = r || readingRect(); tab = t; closing = false;
     pins = loadPins(b.id);
-    rd.innerHTML = render(b, c);
+    rd.innerHTML = render(b, c); window.GuideFoot?.mount(rd);
     rd.scrollTop = 0; p = 0;
     bg.hidden = false; rd.hidden = false; scrim.hidden = false;
     setBackdrop(t);
