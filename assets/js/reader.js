@@ -165,7 +165,7 @@ export function createReader({ onClose, prefs, onPrefs }) {
       <section class="r-panel" data-tab="author" ${tab === 'author' ? '' : 'hidden'}>${c ? renderAuthor(b, c) : uncut(b, 'author')}</section>
       <section class="r-panel" data-tab="take" ${tab === 'take' ? '' : 'hidden'}>${c ? renderTake(b, c) : uncut(b, 'take')}</section>
     </main>
-    <footer class="r-foot"><p>No. ${String(b.no).padStart(2, '0')} · ${esc(b.title)} · <a href="#/" data-close>back to the shelves</a></p></footer>`;
+    <footer class="r-foot"><p>No. ${String(b.no).padStart(2, '0')} · ${esc(b.title)} · <a href="#/" data-close>back to the shelves</a> · <a href="https://github.com/divine-benevolence/books/issues/new?title=${encodeURIComponent('Feedback: ' + b.title)}&amp;body=${encodeURIComponent('Page: ' + location.href + '\n\nWhat is wrong, unclear or missing?\n\n')}" target="_blank" rel="noopener">give feedback on this book</a></p></footer>`;
   }
 
   function uncut(b, t) {
